@@ -31,6 +31,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.play.server.S29PacketSoundEffect;
 import net.minecraft.network.play.server.S45PacketTitle;
 import net.minecraft.pathfinding.PathNavigateGround;
 import net.minecraft.potion.Potion;
@@ -154,6 +155,9 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 	 * to react to sunlight and start to burn.
 	 */
 	public void onLivingUpdate() {
+		if (this.deathTime > 0 || this.getHealth() <= 0.0F) {
+			return;
+		}
 		this.motionY *= 0.6000000238418579D;
 		if (!this.worldObj.isRemote && this.getWatchedTargetId(0) > 0) {
 			Entity entity = this.worldObj.getEntityByID(this.getWatchedTargetId(0));
@@ -246,8 +250,9 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 		if (!this.worldObj.isRemote && this.isArmored() && !this.hasHitSecondPhase) {
 			this.hasHitSecondPhase = true;
 			this.displayTitleToAll("", "§5§l§oIT'S NOT OVER YET, KID!  §r§r§r", 10, 70, 20);
+			this.sendChatMessageToAll("§5§oIT'S NOT OVER YET, KID!  §r§r");
 			for (int i = 0; i < 5; i++) {
-				// WHY THE FUCK DOESNT THIS WORK GODDAMMIT
+				// WHY THE FUCK DOESNT THIS WORK GOD FUCKING DAMMIT
 				/*EntitySkeleton skeleton = new EntitySkeleton(this.worldObj) {
 					public void onLivingUpdate() {
 						super.onLivingUpdate();
@@ -282,8 +287,10 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 				skeleton.setCurrentItemOrArmor(0, new ItemStack(Items.iron_sword));
 				skeleton.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(60.0D);
 				skeleton.getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(8.0D);
-				skeleton.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.6D);
+				skeleton.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.4D);
 				skeleton.setHealth(60.0F);
+				skeleton.setAlwaysRenderNameTag(true);
+				skeleton.setCustomNameTag("§4§lAI Agent§r§r");
 
 				double spawnX = this.posX + (this.rand.nextDouble() - 0.5D) * 10.0D;
 				double spawnY = this.posY + 3.0F;
@@ -381,6 +388,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1128:
 					this.displayTitleToAll("", "§5§l_§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1129:
 					this.displayTitleToAll("", "§5§lQ_§r§r", 0, 70, 20);
@@ -393,6 +401,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1132:
 					this.displayTitleToAll("", "§5§lQuin_§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1133:
 					this.displayTitleToAll("", "§5§lQuint_§r§r", 0, 70, 20);
@@ -402,6 +411,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1135:
 					this.displayTitleToAll("", "§5§lQuintes_§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1136:
 					this.displayTitleToAll("", "§5§lQuintess_§r§r", 0, 70, 20);
@@ -420,6 +430,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1141:
 					this.displayTitleToAll("", "§5§lQuintessence _§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1142:
 					this.displayTitleToAll("", "§5§lQuintessence o_§r§r", 0, 70, 20);
@@ -429,6 +440,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1144:
 					this.displayTitleToAll("", "§5§lQuintessence of _§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1145:
 					this.displayTitleToAll("", "§5§lQuintessence of S_§r§r", 0, 70, 20);
@@ -444,12 +456,18 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 					break;
 				case 1168:
 					this.displayTitleToAll("§d§lTHE§r§r§l ", "§5§lQuintessence of Slop§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.bigslash", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1176:
 					this.displayTitleToAll("§d§lTHE§r§r§l §r§6§lVIBE§r§r§l ", "§5§lQuintessence of Slop§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.bigslash", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1184:
 					this.displayTitleToAll("§d§lTHE§r§r§l §r§6§lVIBE§r§r§l §r§1§lCODER§r§r", "§5§lQuintessence of Slop§r§r", 0, 70, 20);
+					this.playSoundToAll("mob.wither.bigslash", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
+					this.playSoundToAll("mob.wither.summon", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 					break;
 				case 1200:
 					this.sendChatMessageToAll("§5§lQuintessence of Slop§r§r§5,§r §d§lTHE§r§r§l §r§6§lVIBE§r§r§l §r§1§lCODER§r§r §5has awoken! §r");
@@ -488,6 +506,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 			if (!this.hasHitLowHP && this.getHealth() <= (this.getMaxHealth() * 0.15) && this.getHealth() > 0.0F) {
 				this.hasHitLowHP = true;
 				this.displayTitleToAll("", "§5§l§oA COPY-PASTER DOES NOT FEAR DEATH!!! §r§r§r", 10, 70, 20);
+				this.sendChatMessageToAll("§5§oA COPY-PASTER DOES NOT FEAR DEATH!!! §r§r");
 			}
 
 			for (int i = 1; i < 3; ++i) {
@@ -846,6 +865,13 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 			float targetYaw = (float) (MathHelper.func_181159_b(0.0D - this.posZ, 0.0D - this.posX) * 180.0D / Math.PI) - 90.0F;
 			this.rotationYaw = targetYaw;
 			this.renderYawOffset = targetYaw;
+			if (!this.worldObj.isRemote) {
+				this.getNavigator().clearPathEntity();
+				this.setAttackTarget(null);
+				this.updateWatchedTargetId(0, 0);
+				this.updateWatchedTargetId(1, 0);
+				this.updateWatchedTargetId(2, 0);
+			}
 		}
 		if (this.deathTime <= 80) {
 			this.motionX = (0.0D - this.posX) / (81 - this.deathTime);
@@ -853,7 +879,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 			this.motionZ = (0.0D - this.posZ) / (81 - this.deathTime);
 		} else if (this.deathTime <= 240) {
 			this.motionX = 0.0D;
-			this.motionY = 0.0D;
+			this.motionY = 0.0025D;
 			this.motionZ = 0.0D;
 			this.rotationYaw += 2.25F;
 			this.renderYawOffset = rotationYaw;
@@ -868,7 +894,8 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 		}
 		this.moveEntity(this.motionX, this.motionY, this.motionZ);
 		if (this.deathTime == 81) {
-			if (!this.worldObj.isRemote) this.worldObj.playBroadcastSound(1018, new BlockPos(this), 0);
+			//this.worldObj.playBroadcastSound(1018, new BlockPos(this), 0);
+			this.playSoundToAll("mob.enderdragon.end", this.posX, this.posY, this.posZ, 1000.0F, 1.0F);
 		} else if (this.deathTime == 240) {
 			for (int i = 0; i <= 14; i++) {
 				float f = (this.rand.nextFloat() - 0.5F) * 8.0F;
@@ -914,7 +941,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 			this.sendChatMessageToAll(defeatMessage);
 		}
 		if (this.deathTime > 240 && !this.worldObj.isRemote) {
-			this.sendChatMessageToAll("§5§lQuintessence of Slop§r§r§5,§r §d§lTHE§r§r§l §r§6§lVIBE§r§r§l §r§1§lCODER§r§r §5has been defeated! §r");
+			this.sendChatMessageToAll("§5§lQuintessence of Slop§r§r§5,§r §d§lTHE§r§r§l §r§6§lVIBE§r§r§l §r§1§lCODER§r§r §5has §5been §5defeated! §r");
 			if (this.worldObj.getGameRules().getBoolean("doMobLoot")) {
 				int xp = 14000;
 				while (xp > 0) {
@@ -970,7 +997,7 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 		this.worldObj.setBlockState(blockpos1.south(),
 				Blocks.torch.getDefaultState().withProperty(BlockTorch.FACING, EnumFacing.NORTH));
 		this.worldObj.setBlockState(pos.up(3), Blocks.bedrock.getDefaultState());
-		this.worldObj.setBlockState(pos.up(4), Blocks.diamond_block.getDefaultState());
+		this.worldObj.setBlockState(pos.up(4), Blocks.emerald_block.getDefaultState());
 	}
 
 	private void sendChatMessageToAll(String message) {
@@ -991,9 +1018,17 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 		}
 	}
 
+	private void playSoundToAll(String soundName, double x, double y, double z, float volume, float pitch) {
+		if (this.worldObj.isRemote) return;
+		for (EntityPlayer player : this.worldObj.playerEntities) {
+			EntityPlayerMP playerMP = (EntityPlayerMP) player;
+			playerMP.playerNetServerHandler.sendPacket(new S29PacketSoundEffect(soundName, x, y, z, volume, pitch));
+		}
+	}
+
 	@Override
 	public boolean canBePushed() {
-		return this.getInvulTime() <= 0 && super.canBePushed();
+		return this.getInvulTime() <= 0 && this.deathTime <= 0 && this.getHealth() > 0 && super.canBePushed();
 	}
 
 	@Override

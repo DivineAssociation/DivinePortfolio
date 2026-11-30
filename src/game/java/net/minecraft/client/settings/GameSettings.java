@@ -147,7 +147,7 @@ public class GameSettings {
 	public KeyBinding keyBindSprint = new KeyBinding("key.sprint", KeyboardConstants.KEY_R, "key.categories.movement");
 	public KeyBinding keyBindInventory = new KeyBinding("key.inventory", 18, "key.categories.inventory");
 	public KeyBinding keyBindUseItem = new KeyBinding("key.use", -99, "key.categories.gameplay");
-	public KeyBinding keyBindDrop = new KeyBinding("key.drop", 16, "key.categories.gameplay");
+	public KeyBinding keyBindDrop = new KeyBinding("key.drop", 0, "key.categories.gameplay");
 	public KeyBinding keyBindAttack = new KeyBinding("key.attack", -100, "key.categories.gameplay");
 	public KeyBinding keyBindPickBlock = new KeyBinding("key.pickItem", -98, "key.categories.gameplay");
 	public KeyBinding keyBindChat = new KeyBinding("key.chat", 20, "key.categories.multiplayer");

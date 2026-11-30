@@ -198,12 +198,12 @@ public class EntitySkeleton extends EntityMob implements IRangedAttackMob {
 			if (d0 * d0 + d1 * d1 >= 2500.0D) {
 				entityplayer.triggerAchievement(AchievementList.snipeSkeleton);
 			}
-		} else if (damagesource.getEntity() instanceof EntityCreeper
+		} /*else if (damagesource.getEntity() instanceof EntityCreeper
 				&& ((EntityCreeper) damagesource.getEntity()).getPowered()
 				&& ((EntityCreeper) damagesource.getEntity()).isAIEnabled()) {
 			((EntityCreeper) damagesource.getEntity()).func_175493_co();
 			this.entityDropItem(new ItemStack(Items.skull, 1, this.getSkeletonType() == 1 ? 1 : 0), 0.0F);
-		}
+		}*/
 
 	}
 
@@ -242,7 +242,7 @@ public class EntitySkeleton extends EntityMob implements IRangedAttackMob {
 	 */
 	protected void addRandomDrop() {
 		if (this.getSkeletonType() == 1) {
-			this.entityDropItem(new ItemStack(Items.skull, 1, 1), 0.0F);
+			//this.entityDropItem(new ItemStack(Items.skull, 1, 1), 0.0F);
 		}
 
 	}

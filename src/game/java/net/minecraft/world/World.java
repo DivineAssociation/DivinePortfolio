@@ -2042,7 +2042,7 @@ public abstract class World implements IBlockAccess {
 					--j;
 					this.worldInfo.setThunderTime(j);
 					if (j <= 0) {
-						this.worldInfo.setThundering(!this.worldInfo.isThundering());
+						//this.worldInfo.setThundering(!this.worldInfo.isThundering());
 					}
 				}
 
@@ -2065,7 +2065,7 @@ public abstract class World implements IBlockAccess {
 					--k;
 					this.worldInfo.setRainTime(k);
 					if (k <= 0) {
-						this.worldInfo.setRaining(!this.worldInfo.isRaining());
+						//this.worldInfo.setRaining(!this.worldInfo.isRaining());
 					}
 				}
 

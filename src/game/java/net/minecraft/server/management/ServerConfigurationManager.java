@@ -156,14 +156,14 @@ public abstract class ServerConfigurationManager {
 				new Object[] { playerIn.getDisplayName() });
 		chatcomponenttranslation.getChatStyle().setColor(EnumChatFormatting.YELLOW);
 		this.sendChatMsg(chatcomponenttranslation);
-		if (playerIn.canCommandSenderUseCommand(2, "give")) {
+		/*if (playerIn.canCommandSenderUseCommand(2, "give")) {
 			ChatComponentText shaderF4Msg = new ChatComponentText("[EaglercraftX] ");
 			shaderF4Msg.getChatStyle().setColor(EnumChatFormatting.GOLD);
 			ChatComponentTranslation shaderF4Msg2 = new ChatComponentTranslation("command.skull.tip");
 			shaderF4Msg2.getChatStyle().setColor(EnumChatFormatting.AQUA);
 			shaderF4Msg.appendSibling(shaderF4Msg2);
 			playerIn.addChatMessage(shaderF4Msg);
-		}
+		}*/
 		this.playerLoggedIn(playerIn);
 		nethandlerplayserver.setPlayerLocation(playerIn.posX, playerIn.posY, playerIn.posZ, playerIn.rotationYaw,
 				playerIn.rotationPitch);

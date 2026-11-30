@@ -50,7 +50,7 @@ public class ModelWither extends ModelBase {
 		this.field_82904_b[1].addBox(-4.0F, -4.0F, -4.0F, 6, 6, 6, parFloat1);
 		this.field_82904_b[1].rotationPointX = -8.0F;
 		this.field_82904_b[1].rotationPointY = 4.0F;
-		this.field_82904_b[2] = new ModelRenderer(this, 32, 0);
+		this.field_82904_b[2] = new ModelRenderer(this, 40, 52);
 		this.field_82904_b[2].addBox(-4.0F, -4.0F, -4.0F, 6, 6, 6, parFloat1);
 		this.field_82904_b[2].rotationPointX = 10.0F;
 		this.field_82904_b[2].rotationPointY = 4.0F;

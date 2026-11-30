@@ -51,7 +51,7 @@ public class GuiWinGame extends GuiScreen {
 	private int field_146581_h;
 	private List<String> field_146582_i;
 	private int field_146579_r;
-	private float field_146578_s = 0.5F;
+	private float field_146578_s = 1.5F;
 
 	/**+
 	 * Called from the main game loop to update the screen.

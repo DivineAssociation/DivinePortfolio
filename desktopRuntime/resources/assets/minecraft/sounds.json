@@ -1263,6 +1263,24 @@
       "mob/wither/spawn"
     ]
   },
+  "mob.wither.bigslash": {
+    "category": "hostile",
+    "sounds": [
+      "mob/wither/bigslash"
+    ]
+  },
+  "mob.wither.slash": {
+    "category": "hostile",
+    "sounds": [
+      "mob/wither/slash"
+    ]
+  },
+  "mob.wither.summon": {
+    "category": "hostile",
+    "sounds": [
+      "mob/wither/summon"
+    ]
+  },
   "mob.wolf.bark": {
     "category": "neutral",
     "sounds": [

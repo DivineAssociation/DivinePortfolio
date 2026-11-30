@@ -36,12 +36,12 @@ import net.minecraft.util.ResourceLocation;
  */
 public class TileEntitySkullRenderer extends TileEntitySpecialRenderer<TileEntitySkull> {
 	private static final ResourceLocation SKELETON_TEXTURES = new ResourceLocation(
-			"textures/entity/skeleton/skeleton.png");
+			"textures/entity/skeleton/skeleton_head.png");
 	private static final ResourceLocation WITHER_SKELETON_TEXTURES = new ResourceLocation(
 			"textures/entity/skeleton/wither_skeleton.png");
-	private static final ResourceLocation ZOMBIE_TEXTURES = new ResourceLocation("textures/entity/zombie/zombie.png");
+	private static final ResourceLocation ZOMBIE_TEXTURES = new ResourceLocation("textures/entity/zombie/zombie_head.png");
 	private static final ResourceLocation CREEPER_TEXTURES = new ResourceLocation(
-			"textures/entity/creeper/creeper.png");
+			"textures/entity/creeper/creeper_head.png");
 	public static TileEntitySkullRenderer instance;
 	private final ModelSkeletonHead skeletonHead = new ModelSkeletonHead(0, 0, 64, 32);
 	private final ModelSkeletonHead humanoidHead = new ModelHumanoidHead();
