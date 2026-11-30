@@ -2011,10 +2011,10 @@
     ]
   },
   "music.game.end.credits": {
-    "category": "music",
+    "category": "master",
     "sounds": [
       {
-        "name": "music/game/end/credits",
+        "name": "music/cruel_world",
         "stream": true
       }
     ]

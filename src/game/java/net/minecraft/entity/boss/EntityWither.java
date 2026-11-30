@@ -250,6 +250,11 @@ public class EntityWither extends EntityMob implements IBossDisplayData, IRanged
 		if (!this.worldObj.isRemote && this.isArmored() && !this.hasHitSecondPhase) {
 			this.hasHitSecondPhase = true;
 			this.displayTitleToAll("", "§5§l§oIT'S NOT OVER YET, KID!  §r§r§r", 10, 70, 20);
+			this.sendChatMessageToAll("§cNullPointerException: §cCannot §cinvoke §c\"Skill.instantlyDefeatProgrammer()\" §cbecause §c\"this.actualProgrammingSkills\" §cis §cnull§r§r");
+			this.sendChatMessageToAll("§cStackOverflowError: §cInfinite §crecursion §cof §c\"You're §cabsolutely §cright! §cLet §cme §cfix §cthat. \"§r");
+			this.sendChatMessageToAll("§cRuntimeError: §cWorks §con §cmy §cmachine. §r");
+			this.sendChatMessageToAll("§cFatalException: §cSegmentation §cfault. §r");
+			this.sendChatMessageToAll("§cHallucinationException: §cMethod §c\"VibeCoder.think()\" §cdoes §cnot §cexist.§r");
 			this.sendChatMessageToAll("§5§oIT'S NOT OVER YET, KID!  §r§r");
 			for (int i = 0; i < 5; i++) {
 				// WHY THE FUCK DOESNT THIS WORK GOD FUCKING DAMMIT

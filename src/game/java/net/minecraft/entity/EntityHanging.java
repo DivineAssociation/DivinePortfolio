@@ -3,6 +3,7 @@ package net.minecraft.entity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRedstoneDiode;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
@@ -179,6 +180,9 @@ public abstract class EntityHanging extends Entity {
 	 * Called when the entity is attacked.
 	 */
 	public boolean attackEntityFrom(DamageSource damagesource, float var2) {
+		if ((damagesource.getEntity() instanceof EntityPlayer && !((EntityPlayer) damagesource.getEntity()).capabilities.allowEdit) || (damagesource.getSourceOfDamage() instanceof EntityArrow)) {
+			return false;
+		}
 		if (this.isEntityInvulnerable(damagesource)) {
 			return false;
 		} else {

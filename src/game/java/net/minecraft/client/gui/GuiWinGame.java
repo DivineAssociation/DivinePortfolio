@@ -16,7 +16,9 @@ import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.lax1dude.eaglercraft.v1_8.profile.EaglerProfile;
+import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.MusicTicker;
+import net.minecraft.client.audio.PositionedSound;
 import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
@@ -52,6 +54,7 @@ public class GuiWinGame extends GuiScreen {
 	private List<String> field_146582_i;
 	private int field_146579_r;
 	private float field_146578_s = 1.5F;
+	private ISound endMusic;
 
 	/**+
 	 * Called from the main game loop to update the screen.
@@ -59,10 +62,10 @@ public class GuiWinGame extends GuiScreen {
 	public void updateScreen() {
 		MusicTicker musicticker = this.mc.func_181535_r();
 		SoundHandler soundhandler = this.mc.getSoundHandler();
-		if (this.field_146581_h == 0) {
+		if (this.field_146581_h == 1) {
+			soundhandler.resumeSounds();
 			musicticker.func_181557_a();
 			musicticker.func_181558_a(MusicTicker.MusicType.CREDITS);
-			soundhandler.resumeSounds();
 		}
 
 		soundhandler.update();
@@ -82,7 +85,7 @@ public class GuiWinGame extends GuiScreen {
 	 */
 	protected void keyTyped(char parChar1, int parInt1) {
 		if (parInt1 == 1) {
-			this.sendRespawnPacket();
+			//this.sendRespawnPacket();
 		}
 
 	}
@@ -137,7 +140,7 @@ public class GuiWinGame extends GuiScreen {
 
 				inputstream.close();
 
-				for (int j = 0; j < 8; ++j) {
+				/*for (int j = 0; j < 8; ++j) {
 					this.field_146582_i.add("");
 				}
 
@@ -152,7 +155,7 @@ public class GuiWinGame extends GuiScreen {
 					this.field_146582_i.add("");
 				}
 
-				inputstream.close();
+				inputstream.close();*/
 				this.field_146579_r = this.field_146582_i.size() * 12;
 			} catch (Exception exception) {
 				logger.error("Couldn\'t load credits", exception);

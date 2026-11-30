@@ -101,6 +101,9 @@ public class BlockDispenser extends BlockContainer {
 
 	public boolean onBlockActivated(World world, BlockPos blockpos, IBlockState var3, EntityPlayer entityplayer,
 			EnumFacing var5, float var6, float var7, float var8) {
+		if (!entityplayer.capabilities.allowEdit) {
+			return false;
+		}
 		if (!world.isRemote) {
 			TileEntity tileentity = world.getTileEntity(blockpos);
 			if (tileentity instanceof TileEntityDispenser) {
